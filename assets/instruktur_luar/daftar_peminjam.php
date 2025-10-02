@@ -1,0 +1,70 @@
+<?php
+// Koneksi database
+$servername = "localhost";
+$username   = "root";
+$password   = "";
+$dbname     = "asiaap";
+
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+// Cek koneksi
+if ($conn->connect_error) {
+    die("Koneksi gagal: " . $conn->connect_error);
+}
+
+// Ambil data dari form (SAMAKAN dengan atribut name pada form)
+$nama_instruktur   = $_POST['nama_instruktur'] ?? '';
+$wa_instruktur     = $_POST['no_wa_instruktur'] ?? '';   // name di form: no_wa_instruktur
+$judul_praktik     = $_POST['judul_praktikum'] ?? '';    // name di form: judul_praktikum
+$tgl_praktik       = $_POST['tanggal_praktikum'] ?? '';  // name di form: tanggal_praktikum
+$tgl_minjam        = $_POST['tgl_minjam'] ?? '';
+$waktu_minjam      = $_POST['waktu_minjam'] ?? '';
+$ruang_guna        = $_POST['ruang_guna'] ?? '';
+$gedung_guna       = $_POST['gedung_guna'] ?? '';
+$barang_minjam     = $_POST['barang_minjam'] ?? '';
+$jumlah_minjam     = $_POST['jumlah_minjam'] ?? 0;
+$satuan_jumlah     = $_POST['satuan_jumlah'] ?? '';
+$status_minjam     = "Pending"; // default status
+
+// Simpan ke tabel tb_minjam (pakai prepared statement)
+$sql = "INSERT INTO tb_minjam 
+        (nama_instruktur, wa_instruktur, judul_praktik, tgl_praktik, 
+         tgl_minjam, waktu_minjam, ruang_guna, gedung_guna, 
+         barang_minjam, jumlah_minjam, satuan_jumlah, status_minjam) 
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+$stmt = $conn->prepare($sql);
+$stmt->bind_param(
+    "ssssssssssss",
+    $nama_instruktur,
+    $wa_instruktur,
+    $judul_praktik,
+    $tgl_praktik,
+    $tgl_minjam,
+    $waktu_minjam,
+    $ruang_guna,
+    $gedung_guna,
+    $barang_minjam,
+    $jumlah_minjam,
+    $satuan_jumlah,
+    $status_minjam
+);
+
+// Eksekusi query
+if ($stmt->execute()) {
+    // Rapikan ID biar urut
+    $conn->query("SET @num := 0");
+    $conn->query("UPDATE tb_minjam SET id_minjam = (@num := @num + 1) ORDER BY id_minjam");
+    $conn->query("ALTER TABLE tb_minjam AUTO_INCREMENT = 1");
+
+    echo "<script>
+            alert('Data peminjaman berhasil disimpan dengan status Pending!');
+            window.location.href = 'daftar_peminjaman.php';
+          </script>";
+} else {
+    echo "Error: " . $stmt->error;
+}
+
+$stmt->close();
+$conn->close();
+?>

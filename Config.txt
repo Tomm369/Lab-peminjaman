@@ -1,0 +1,180 @@
+Rumus Kamar
+
+
+
+
+
+
+Rumus Kondisi Kelengkapan Kelas
+
+List Kondisi
+- Ada Kondisi Baik
+- Ada Kondisi Rusak
+- Tidak Perlu
+
+List kolom (yang menggunakan rumus)
+- meja_kursi_sesuai_layout
+- proyektor
+- layar_lcd
+- laptop_instruktur
+- ac
+- kondisi_sipil_umum
+- catatan_kondisi_mayor_kelas
+- kebersihan
+- aroma
+- penerangan
+- sirkulasi_udara
+- kondisi_sipil_detail
+- catatan_kenyamanan
+- whiteboard
+- spidol
+- penghapus_whiteboard
+- flip_chart
+- kertas_flip_chart
+- remote_projector
+- pointer
+- baterai_cadangan
+- microphone
+- soundsystem
+- name_table
+- kabel_rol
+- lampu_emergency
+- terminal_stop_kontak_untuk_siswa
+- remote_ac
+- dispenser
+- tata_tertib_siswa
+
+List Hasil
+- Kondisi Baik
+- Kondisi Tidak Baik atau Perlu Perhatian
+
+penjelasan
+
+- meja_kursi_sesuai_layout
+apabila kondisi meja_kursi_sesuai_layout adalah Ada Kondisi Baik maka isi kolom status_kelas kondisi baik bisa digunakan
+apabila kondisi meja_kursi_sesuai_layout adalah Ada kondisi Rusak maka isi kolom status_kelas Kondisi Tidak Baik atau Perlu Perhatian
+apabila kondisi meja_kursi_sesuai_layout adalah Tidak Perlu maka isi kolom status_kelas kondisi baik bisa digunakan
+
+- proyektor
+apabila kondisi proyektor adalah Ada Kondisi Baik maka isi kolom status_kelas kondisi baik bisa digunakan
+apabila kondisi proyektor adalah Ada kondisi Rusak maka isi kolom status_kelas Kondisi Tidak Baik atau Perlu Perhatian
+apabila kondisi proyektor adalah Tidak Perlu maka isi kolom status_kelas kondisi baik bisa digunakan
+
+- layar_lcd
+apabila kondisi layar_lcd adalah Ada Kondisi Baik maka isi kolom status_kelas kondisi baik bisa digunakan
+apabila kondisi layar_lcd adalah Ada kondisi Rusak maka isi kolom status_kelas Kondisi Tidak Baik atau Perlu Perhatian
+apabila kondisi layar_lcd adalah Tidak Perlu maka isi kolom status_kelas kondisi baik bisa digunakan
+
+- laptop_instruktur
+apabila kondisi laptop_instruktur adalah Ada Kondisi Baik maka isi kolom status_kelas kondisi baik bisa digunakan
+apabila kondisi laptop_instruktur adalah Ada kondisi Rusak maka isi kolom status_kelas Kondisi Tidak Baik atau Perlu Perhatian
+apabila kondisi laptop_instruktur adalah Tidak Perlu maka isi kolom status_kelas kondisi baik bisa digunakan
+
+- ac
+apabila kondisi ac adalah Ada Kondisi Baik maka isi kolom status_kelas kondisi baik bisa digunakan
+apabila kondisi ac adalah Ada kondisi Rusak maka isi kolom status_kelas Kondisi Tidak Baik atau Perlu Perhatian
+apabila kondisi ac adalah Tidak Perlu maka isi kolom status_kelas kondisi baik bisa digunakan
+
+- kondisi_sipil_umum
+apabila kondisi kondisi_sipil_umum adalah Ada Kondisi Baik maka isi kolom status_kelas kondisi baik bisa digunakan
+apabila kondisi kondisi_sipil_umum adalah Ada kondisi Rusak maka isi kolom status_kelas Kondisi Tidak Baik atau Perlu Perhatian
+apabila kondisi kondisi_sipil_umum adalah Tidak Perlu maka isi kolom status_kelas kondisi baik bisa digunakan
+
+- catatan_kondisi_mayor_kelas
+apabila kondisi catatan_kondisi_mayor_kelas adalah Ada Kondisi Baik maka isi kolom status_kelas kondisi baik bisa digunakan
+apabila kondisi catatan_kondisi_mayor_kelas adalah Ada kondisi Rusak maka isi kolom status_kelas Kondisi Tidak Baik atau Perlu Perhatian
+apabila kondisi catatan_kondisi_mayor_kelas adalah Tidak Perlu maka isi kolom status_kelas kondisi baik bisa digunakan
+
+- kebersihan
+apabila kondisi ac adalah Ada Kondisi Baik maka isi kolom status_kelas kondisi baik bisa digunakan
+apabila kondisi ac adalah Ada kondisi Rusak maka isi kolom status_kelas Kondisi Tidak Baik atau Perlu Perhatian
+apabila kondisi ac adalah Tidak Perlu maka isi kolom status_kelas kondisi baik bisa digunakan
+
+- penerangan
+apabila kondisi ac adalah Ada Kondisi Baik maka isi kolom status_kelas kondisi baik bisa digunakan
+apabila kondisi ac adalah Ada kondisi Rusak maka isi kolom status_kelas Kondisi Tidak Baik atau Perlu Perhatian
+apabila kondisi ac adalah Tidak Perlu maka isi kolom status_kelas kondisi baik bisa digunakan
+
+- sirkulasi_udara
+apabila kondisi ac adalah Ada Kondisi Baik maka isi kolom status_kelas kondisi baik bisa digunakan
+apabila kondisi ac adalah Ada kondisi Rusak maka isi kolom status_kelas Kondisi Tidak Baik atau Perlu Perhatian
+apabila kondisi ac adalah Tidak Perlu maka isi kolom status_kelas kondisi baik bisa digunakan
+
+- kondisi_sipil_detail
+apabila kondisi ac adalah Ada Kondisi Baik maka isi kolom status_kelas kondisi baik bisa digunakan
+apabila kondisi ac adalah Ada kondisi Rusak maka isi kolom status_kelas Kondisi Tidak Baik atau Perlu Perhatian
+apabila kondisi ac adalah Tidak Perlu maka isi kolom status_kelas kondisi baik bisa digunakan
+
+- catatan_kenyamanan
+apabila kondisi ac adalah Ada Kondisi Baik maka isi kolom status_kelas kondisi baik bisa digunakan
+apabila kondisi ac adalah Ada kondisi Rusak maka isi kolom status_kelas Kondisi Tidak Baik atau Perlu Perhatian
+apabila kondisi ac adalah Tidak Perlu maka isi kolom status_kelas kondisi baik bisa digunakan
+
+- whiteboard
+apabila kondisi ac adalah Ada Kondisi Baik maka isi kolom status_kelas kondisi baik bisa digunakan
+apabila kondisi ac adalah Ada kondisi Rusak maka isi kolom status_kelas Kondisi Tidak Baik atau Perlu Perhatian
+apabila kondisi ac adalah Tidak Perlu maka isi kolom status_kelas kondisi baik bisa digunakan
+
+- spidol
+apabila kondisi ac adalah Ada Kondisi Baik maka isi kolom status_kelas kondisi baik bisa digunakan
+apabila kondisi ac adalah Ada kondisi Rusak maka isi kolom status_kelas Kondisi Tidak Baik atau Perlu Perhatian
+apabila kondisi ac adalah Tidak Perlu maka isi kolom status_kelas kondisi baik bisa digunakan
+
+- penghapus_whiteboard
+apabila kondisi ac adalah Ada Kondisi Baik maka isi kolom status_kelas kondisi baik bisa digunakan
+apabila kondisi ac adalah Ada kondisi Rusak maka isi kolom status_kelas Kondisi Tidak Baik atau Perlu Perhatian
+apabila kondisi ac adalah Tidak Perlu maka isi kolom status_kelas kondisi baik bisa digunakan
+
+- flip_chart
+apabila kondisi ac adalah Ada Kondisi Baik maka isi kolom status_kelas kondisi baik bisa digunakan
+apabila kondisi ac adalah Ada kondisi Rusak maka isi kolom status_kelas Kondisi Tidak Baik atau Perlu Perhatian
+apabila kondisi ac adalah Tidak Perlu maka isi kolom status_kelas kondisi baik bisa digunakan
+
+- kertas_flip_chart
+apabila kondisi ac adalah Ada Kondisi Baik maka isi kolom status_kelas kondisi baik bisa digunakan
+apabila kondisi ac adalah Ada kondisi Rusak maka isi kolom status_kelas Kondisi Tidak Baik atau Perlu Perhatian
+apabila kondisi ac adalah Tidak Perlu maka isi kolom status_kelas kondisi baik bisa digunakan
+
+
+
+<!-- Navbar Fixed dengan Efek Transparan -->
+  <nav class="navbar-custom" id="navbar">
+    <div class="navbar-left">
+      <button id="toggleSidebar" class="toggle-btn btn btn-sm btn-secondary me-3">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <a class="navbar-brand" href="#">E-BGR Dashboard</a>
+    </div>
+    <div class="d-flex align-items-center">
+      <form class="d-flex me-3">
+        <input class="form-control me-2" type="search" placeholder="Cari..." aria-label="Cari">
+        <button class="btn btn-outline-secondary" type="submit">
+          <i class="fas fa-search"></i>
+        </button>
+      </form>
+      <a href="#" class="me-3 text-decoration-none">
+        <i class="fas fa-bell"></i>
+      </a>
+      <div class="dropdown">
+        <a href="#" class="d-flex align-items-center text-decoration-none" id="dropdownUser" data-bs-toggle="dropdown">
+          <img src="https://via.placeholder.com/40" alt="User" class="rounded-circle" width="40" height="40">
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownUser">
+          <li><a class="dropdown-item" href="#">Profil Saya</a></li>
+          <li><a class="dropdown-item" href="#">Pengaturan</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="#">Keluar</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  error input kamar bulanan
+
+  
+Fatal error: Uncaught mysqli_sql_exception: Cannot add or update a child row: a 
+foreign key constraint fails (`ebgr`.`data_input_kamar_fix`, CONSTRAINT `data_input_kamar_fix_ibfk_1` 
+FOREIGN KEY (`id_name`) REFERENCES `data_asset` (`id_name`)) in C:\xampp\htdocs\ebgr\submit_kamar.php:120 Stack 
+trace: #0 C:\xampp\htdocs\ebgr\submit_kamar.php(120): mysqli->query('INSERT INTO dat...') #1 {main} thrown in 
+C:\xampp\htdocs\ebgr\submit_kamar.php on line 120

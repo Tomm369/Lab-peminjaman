@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rencana Tindak Lanjut Kamar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6">
+
+  <div class="max-w-7xl mx-auto">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-3xl font-bold text-gray-800">Rencana Tindak Lanjut Kamar</h1>
+      <button class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-xl">
+        + Tambah Rencana
+      </button>
+    </div>
+
+    <div class="bg-white shadow-md rounded-xl overflow-hidden">
+      <div class="p-4">
+        <input type="text" placeholder="Cari rencana..." class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400">
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-gray-200">
+            <tr>
+              <th class="py-3 px-6 font-semibold text-gray-700">Rencana</th>
+              <th class="py-3 px-6 font-semibold text-gray-700">Keterangan</th>
+              <th class="py-3 px-6 font-semibold text-gray-700">Tanggal</th>
+              <th class="py-3 px-6 font-semibold text-gray-700">Status</th>
+              <th class="py-3 px-6 font-semibold text-gray-700">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t hover:bg-gray-50">
+              <td class="py-4 px-6">Perbaikan AC</td>
+              <td class="py-4 px-6">Pending pending pending</td>
+              <td class="py-4 px-6">25-04-2025</td>
+              <td class="py-4 px-6">
+                <span class="px-3 py-1 rounded-full bg-yellow-100 text-yellow-800 text-sm">Belum</span>
+              </td>
+              <td class="py-4 px-6 flex space-x-2">
+                <button class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded-lg text-sm">Edit</button>
+                <button class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg text-sm">Hapus</button>
+              </td>
+            </tr>
+
+            <tr class="border-t hover:bg-gray-50">
+              <td class="py-4 px-6">Ganti Sprei</td>
+              <td class="py-4 px-6">Sudah diganti</td>
+              <td class="py-4 px-6">20-04-2025</td>
+              <td class="py-4 px-6">
+                <span class="px-3 py-1 rounded-full bg-green-100 text-green-800 text-sm">Selesai</span>
+              </td>
+              <td class="py-4 px-6 flex space-x-2">
+                <button class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded-lg text-sm">Edit</button>
+                <button class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg text-sm">Hapus</button>
+              </td>
+            </tr>
+
+            <!-- Tambah data lagi disini -->
+
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <div class="flex justify-between items-center mt-4">
+      <p class="text-sm text-gray-500">Menampilkan 1-10 dari 50 rencana</p>
+      <div class="space-x-2">
+        <button class="bg-gray-300 hover:bg-gray-400 text-gray-800 py-1 px-3 rounded-lg text-sm">&lt; Prev</button>
+        <button class="bg-gray-300 hover:bg-gray-400 text-gray-800 py-1 px-3 rounded-lg text-sm">Next &gt;</button>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

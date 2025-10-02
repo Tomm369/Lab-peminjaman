@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Menu - ASIAAP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --clr-header: #007074;
+            --clr-header-alt: #006d71;
+            --clr-text: #fff;
+            --clr-menu-text: #09485b;
+            --clr-glass-bg: rgba(255, 255, 255, 0.15);
+            --clr-menu-bg: rgba(255, 255, 255, 0.7);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url('https://images.unsplash.com/photo-1593062096033-9a26b09da705?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover fixed;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding-top: 70px;
+            /* ruang header */
+        }
+
+        /* HEADER */
+        .header-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--clr-header);
+            color: var(--clr-text);
+            padding: 12px 25px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .left-section {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .left-section img {
+            height: 38px;
+        }
+
+        .left-section h1 {
+            margin: 0;
+            font-size: 1.6em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* LOGOUT */
+        .logout {
+            margin-right: 40px;
+            /* biar gak nabrak scrollbar */
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: none;
+            color: var(--clr-text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            color: #202020;
+        }
+
+        /* MAIN CONTENT */
+        .main-content-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .glassmorphism-container {
+            background: var(--clr-glass-bg);
+            backdrop-filter: blur(12px) saturate(150%);
+            -webkit-backdrop-filter: blur(12px) saturate(150%);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+            padding: 25px;
+            width: 90%;
+            max-width: 1200px;
+            box-sizing: border-box;
+        }
+
+        /* MENU */
+        .menu-title {
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: 600;
+            color: var(--clr-text);
+            margin-bottom: 15px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .menu-section-title {
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: 500;
+            color: var(--clr-text);
+            margin: 20px 0 15px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 5px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 200px));
+            gap: 20px;
+            justify-content: center;
+            margin: 20px auto;
+        }
+
+        .menu-item {
+            background: var(--clr-menu-bg);
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px 15px;
+            text-align: center;
+            transition: transform 0.2s, background-color 0.2s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--clr-menu-text);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .menu-item i {
+            font-size: 2.2em;
+            margin-bottom: 12px;
+            color: var(--clr-menu-text);
+        }
+
+        .menu-item span {
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--clr-header);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            color: var(--clr-text);
+            text-align: center;
+            padding: 12px 0;
+            font-size: 0.85em;
+            margin-top: auto;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header-fixed h1 {
+                font-size: 1.3em;
+            }
+
+            .left-section img {
+                height: 30px;
+            }
+
+            .glassmorphism-container {
+                width: 95%;
+                padding: 20px;
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+
+            .menu-item i {
+                font-size: 2em;
+            }
+
+            .menu-item span {
+                font-size: 0.85em;
+            }
+
+            .menu-title {
+                font-size: 1.5em;
+            }
+
+            body {
+                padding-top: 60px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .menu-item i {
+                font-size: 1.8em;
+            }
+
+            .menu-item span {
+                font-size: 0.8em;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <header class="header-fixed">
+        <div class="left-section">
+            <img src="/asiaap/Logo_PLN2.png" alt="Logo PLN">
+            <h1>ASIAAP PLN UPDL BOGOR</h1>
+        </div>
+        <div class="logout">
+            <a href="logout.php" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i>
+            </a>
+        </div>
+    </header>
+
+    <div class="main-content-wrapper">
+        <div class="glassmorphism-container">
+            <div class="text-align: center;">
+                <img src="/asiaap/images/Logo_ASIAAP.png" alt="Logo ASIAAP" style="height: 155px;">
+            </div>
+            <h2 class="menu-title">PILIH MENU NAVIGASI</h2>
+
+            <!-- Baris Pertama: Aset -->
+            <h3 class="menu-section-title">BARANG</h3>
+            <div class="menu-grid">
+                <a href="/asiaap/assets/data_aset/dashboard.php" class="menu-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Data Barang</span>
+                </a>
+                <a href="/asiaap/assets/data_aset/aset_masuk.php" class="menu-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Riwayat Barang</span>
+                </a>
+            </div>
+
+            <!-- Baris Kedua: Instruktur Luar -->
+            <h3 class="menu-section-title">INSTRUKTUR LUAR</h3>
+            <div class="menu-grid">
+                <a href="/asiaap/assets/instruktur_luar/luar_minjam_aset.php" class="menu-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Peminjaman Barang</span>
+                </a>
+                <a href="/asiaap/assets/instruktur_luar/luar_minjam_aset.php" class="menu-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Pengembalian Barang</span>
+                </a>
+                <a href="/asiaap/assets/instruktur_luar/luar_minjam_aset.php" class="menu-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Riwayat Instruktur Luar</span>
+                </a>
+                <a href="/asiaap/assets/instruktur_luar/luar_minjam_aset.php" class="menu-item">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span>Manajemen Instruktur Luar</span>
+                </a>
+            </div>
+
+            <!-- Baris Ketiga: Pengoperasian -->
+            <h3 class="menu-section-title">PENGOPERASIAN</h3>
+            <div class="menu-grid">
+                <a href="/asiaap/input_kamar/form_kamar_simple.php" class="menu-item">
+                    <i class="far fa-calendar-alt"></i>
+                    <span>Formulir Operasional Caterpillar 3406B</span>
+                </a>
+                <a href="/asiaap/input_kelas/form_kelas_simple.php" class="menu-item">
+                    <i class="far fa-calendar-check"></i>
+                    <span>Formulir Operasional Isuzu 4BD1 Hydrant</span>
+                </a>
+                <a href="/asiaap/tindak_lanjut/input_korektif.php" class="menu-item">
+                    <i class="far fa-calendar-check"></i>
+                    <span>Placeholder Form lain</span>
+                </a>
+                <a href="https://forms.gle/ffpphn7ji866exoh7" class="menu-item">
+                    <i class="fas fa-home"></i>
+                    <span>Riwayat Pengoperasian</span>
+                </a>
+            </div>
+
+            <!-- Baris Keempat: Pemeliharaan -->
+            <h3 class="menu-section-title">PEMELIHARAAN</h3>
+            <div class="menu-grid">
+                <a href="https://forms.gle/WzqMpKFipnd6prdLA" class="menu-item">
+                    <i class="fas fa-building"></i>
+                    <span>Formulir Pemeliharaan Caterpillar 3406B</span>
+                </a>
+                <a href="https://forms.gle/NWa7e42o9TEBMAWN8" class="menu-item">
+                    <i class="fas fa-school"></i>
+                    <span>Formulir Pemeliharaan Isuzu 4BD1 Hydrants</span>
+                </a>
+                <a href="https://forms.gle/ffpphn7ji866exoh7" class="menu-item">
+                    <i class="fas fa-home"></i>
+                    <span>Placeholder Form lain</span>
+                </a>
+                <a href="https://forms.gle/ffpphn7ji866exoh7" class="menu-item">
+                    <i class="fas fa-home"></i>
+                    <span>Riwayat Pemeliharaan</span>
+                </a>
+            </div>
+
+            <!-- Baris Kelima: Pengaturan -->
+            <h3 class="menu-section-title">PENGATURAN</h3>
+            <div class="menu-grid">
+                <a href="https://forms.gle/WzqMpKFipnd6prdLA" class="menu-item">
+                    <i class="fas fa-building"></i>
+                    <span>Pengaturan</span>
+                </a>
+                <a href="https://forms.gle/NWa7e42o9TEBMAWN8" class="menu-item">
+                    <i class="fas fa-school"></i>
+                    <span>Tambah Form</span>
+                </a>
+                <a href="https://forms.gle/NWa7e42o9TEBMAWN8" class="menu-item">
+                    <i class="fas fa-school"></i>
+                    <span>Profil Akun</span>
+                </a>
+                <a href="https://forms.gle/NWa7e42o9TEBMAWN8" class="menu-item">
+                    <i class="fas fa-school"></i>
+                    <span>Manajemen Akun</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        © 2025 PT PLN (Persero) - UPT Bogor. Hak Cipta Dilindungi.
+    </footer>
+
+</body>
+
+</html>
