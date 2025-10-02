@@ -1,4 +1,7 @@
 <?php
+if (!isset($_SESSION)) {
+    session_start();
+}
 // File: dashboard.php
 
 // Aktifkan error reporting untuk debugging (hapus saat production)
@@ -939,6 +942,39 @@ if (!$resultAset) {
             reader.readAsDataURL(input.files[0]);
         }
     }
+</script>
+<script>
+// Notifikasi hasil upload Excel
+<?php if (isset($_GET['upload']) && $_GET['upload'] == 'success'): ?>
+    <?php if (isset($_SESSION['upload_message'])): ?>
+        Swal.fire({
+            icon: 'success',
+            title: 'Upload Berhasil!',
+            html: '<?= addslashes($_SESSION['upload_message']) ?>',
+            confirmButtonText: 'OK'
+        });
+        <?php 
+        unset($_SESSION['upload_message']); 
+        ?>
+    <?php endif; ?>
+<?php endif; ?>
+
+<?php if (isset($_GET['error'])): ?>
+    <?php 
+    $errorMsg = 'Terjadi kesalahan saat upload';
+    if ($_GET['error'] == 'invalid_format') {
+        $errorMsg = 'Format file tidak valid! Gunakan file .xls atau .xlsx';
+    } elseif (isset($_GET['error'])) {
+        $errorMsg = htmlspecialchars($_GET['error']);
+    }
+    ?>
+    Swal.fire({
+        icon: 'error',
+        title: 'Upload Gagal',
+        text: '<?= addslashes($errorMsg) ?>',
+        confirmButtonText: 'OK'
+    });
+<?php endif; ?>
 </script>
 
 </html>

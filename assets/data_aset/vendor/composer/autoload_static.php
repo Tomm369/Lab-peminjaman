@@ -6,10 +6,6 @@ namespace Composer\Autoload;
 
 class ComposerStaticInit53a593eb1ff2da391c7a5f821724a16a
 {
-    public static $files = array (
-        '2cffec82183ee1cea088009cef9a6fc3' => __DIR__ . '/..' . '/ezyang/htmlpurifier/library/HTMLPurifier.composer.php',
-    );
-
     public static $prefixLengthsPsr4 = array (
         'Z' => 
         array (
@@ -24,11 +20,11 @@ class ComposerStaticInit53a593eb1ff2da391c7a5f821724a16a
         ),
         'M' => 
         array (
-            'MyCLabs\\Enum\\' => 13,
             'Matrix\\' => 7,
         ),
         'C' => 
         array (
+            'Composer\\Pcre\\' => 14,
             'Complex\\' => 8,
         ),
     );
@@ -44,8 +40,8 @@ class ComposerStaticInit53a593eb1ff2da391c7a5f821724a16a
         ),
         'Psr\\Http\\Message\\' => 
         array (
-            0 => __DIR__ . '/..' . '/psr/http-message/src',
-            1 => __DIR__ . '/..' . '/psr/http-factory/src',
+            0 => __DIR__ . '/..' . '/psr/http-factory/src',
+            1 => __DIR__ . '/..' . '/psr/http-message/src',
         ),
         'Psr\\Http\\Client\\' => 
         array (
@@ -55,13 +51,13 @@ class ComposerStaticInit53a593eb1ff2da391c7a5f821724a16a
         array (
             0 => __DIR__ . '/..' . '/phpoffice/phpspreadsheet/src/PhpSpreadsheet',
         ),
-        'MyCLabs\\Enum\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/myclabs/php-enum/src',
-        ),
         'Matrix\\' => 
         array (
             0 => __DIR__ . '/..' . '/markbaker/matrix/classes/src',
+        ),
+        'Composer\\Pcre\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/composer/pcre/src',
         ),
         'Complex\\' => 
         array (
@@ -69,19 +65,8 @@ class ComposerStaticInit53a593eb1ff2da391c7a5f821724a16a
         ),
     );
 
-    public static $prefixesPsr0 = array (
-        'H' => 
-        array (
-            'HTMLPurifier' => 
-            array (
-                0 => __DIR__ . '/..' . '/ezyang/htmlpurifier/library',
-            ),
-        ),
-    );
-
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
-        'Stringable' => __DIR__ . '/..' . '/myclabs/php-enum/stubs/Stringable.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
@@ -89,7 +74,6 @@ class ComposerStaticInit53a593eb1ff2da391c7a5f821724a16a
         return \Closure::bind(function () use ($loader) {
             $loader->prefixLengthsPsr4 = ComposerStaticInit53a593eb1ff2da391c7a5f821724a16a::$prefixLengthsPsr4;
             $loader->prefixDirsPsr4 = ComposerStaticInit53a593eb1ff2da391c7a5f821724a16a::$prefixDirsPsr4;
-            $loader->prefixesPsr0 = ComposerStaticInit53a593eb1ff2da391c7a5f821724a16a::$prefixesPsr0;
             $loader->classMap = ComposerStaticInit53a593eb1ff2da391c7a5f821724a16a::$classMap;
 
         }, null, ClassLoader::class);
