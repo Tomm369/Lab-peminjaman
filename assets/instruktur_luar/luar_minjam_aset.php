@@ -649,155 +649,220 @@ foreach (glob("../../UI/*.php") as $uiFile) {
         </div>
       </div>
 
-      <!-- Tabel Daftar Peminjaman -->
-      <div class="card mt-4 shadow">
-        <div class="card-header bg-primary text-white">
-          <h6 class="mb-0">Daftar Peminjaman Barang Instruktur Luar</h6>
-        </div>
-        <div class="card-body p-0">
-          <div class="table-responsive" style="max-height: 500px; overflow-y: auto;">
-            <table class="table table-striped table-hover align-middle mb-0" style="width:100%; font-size:14px;">
-              <thead class="table-primary text-center">
-                <tr>
-                  <th style="width: 50px;">No</th>
-                  <th style="min-width: 180px;">Nama Instruktur</th>
-                  <th style="min-width: 120px;">No WA</th>
-                  <th style="min-width: 200px;">Judul Praktikum</th>
-                  <th style="min-width: 140px;">Tanggal Praktikum</th>
-                  <th style="min-width: 180px;">Dibuat</th>
-                  <th style="min-width: 100px;">Status</th>
-                  <th style="min-width: 100px;">Aksi</th>
-                </tr>
-              </thead>
-              <tbody>
-                <?php
-                $conn = new mysqli("localhost", "root", "", "asiaap");
-                if ($conn->connect_error) {
-                  die("Koneksi gagal: " . $conn->connect_error);
-                }
+ <!-- Tabel Daftar Peminjaman -->
+<div class="card mt-4 shadow">
+  <div class="card-header bg-primary text-white">
+    <h6 class="mb-0">Daftar Peminjaman Barang Instruktur Luar</h6>
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive" style="max-height: 500px; overflow-y: auto;">
+      <table class="table table-striped table-hover align-middle mb-0" style="width:100%; font-size:14px;">
+        <thead class="table-primary text-center">
+          <tr>
+            <th style="width: 50px;">No</th>
+            <th style="min-width: 180px;">Nama Instruktur</th>
+            <th style="min-width: 120px;">No WA</th>
+            <th style="min-width: 200px;">Judul Praktikum</th>
+            <th style="min-width: 140px;">Tanggal Praktikum</th>
+            <th style="min-width: 180px;">Dibuat</th>
+            <th style="min-width: 100px;">Status</th>
+            <th style="min-width: 160px;">Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php
+          $conn = new mysqli("localhost", "root", "", "asiaap");
+          if ($conn->connect_error) {
+            die("Koneksi gagal: " . $conn->connect_error);
+          }
 
-                $sql = "SELECT id_minjam, nama_instruktur, wa_instruktur, judul_praktik, 
-                              tgl_praktik, tgl_minjam, waktu_minjam, ruang_guna, gedung_guna, 
-                              barang_minjam, jumlah_minjam, satuan_jumlah,  status_minjam, created_at
-                        FROM tb_minjam
-                        ORDER BY created_at DESC";
-                $result = $conn->query($sql);
+          $sql = "SELECT id_minjam, nama_instruktur, wa_instruktur, judul_praktik, 
+                        tgl_praktik, tgl_minjam, waktu_minjam, ruang_guna, gedung_guna, 
+                        barang_minjam, jumlah_minjam, satuan_jumlah, status_minjam, created_at
+                  FROM tb_minjam
+                  ORDER BY created_at DESC";
+          $result = $conn->query($sql);
 
-                $no = 1;
-                if ($result && $result->num_rows > 0) {
-                  while ($row = $result->fetch_assoc()) {
-                    // Tentukan badge status
-                    $statusClass = "bg-secondary";
-                    if ($row['status_minjam'] == "Pending") {
-                      $statusClass = "bg-warning text-dark";
-                    } elseif ($row['status_minjam'] == "Accepted") {
-                      $statusClass = "bg-success";
-                    } elseif ($row['status_minjam'] == "Rejected") {
-                      $statusClass = "bg-danger";
-                    }
+          $no = 1;
+          if ($result && $result->num_rows > 0) {
+            while ($row = $result->fetch_assoc()) {
+              // Tentukan badge status
+              $statusClass = "bg-secondary";
+              if ($row['status_minjam'] == "Pending") {
+                $statusClass = "bg-warning text-dark";
+              } elseif ($row['status_minjam'] == "Ready") {
+                $statusClass = "bg-success";
+              } elseif ($row['status_minjam'] == "Not Ready") {
+                $statusClass = "bg-danger";
+              }
 
-                    echo "<tr>
-                      <td class='text-center'>" . $no++ . "</td>
-                      <td>" . htmlspecialchars($row['nama_instruktur']) . "</td>
-                      <td>" . htmlspecialchars($row['wa_instruktur']) . "</td>
-                      <td>" . htmlspecialchars($row['judul_praktik']) . "</td>
-                      <td class='text-center'>" . htmlspecialchars($row['tgl_praktik']) . "</td>
-                      <td class='text-center'>" . htmlspecialchars($row['created_at']) . "</td>
-                      <td class='text-center'>
-                        <span class='badge $statusClass'>" . htmlspecialchars($row['status_minjam']) . "</span>
-                      </td>
-                      <td class='text-center'>
-                        <button 
-                          class='btn btn-sm btn-info text-white btn-detail' 
-                          data-bs-toggle='modal' 
-                          data-bs-target='#detailModal'
-                          data-nama='" . htmlspecialchars($row['nama_instruktur']) . "'
-                          data-wa='" . htmlspecialchars($row['wa_instruktur']) . "'
-                          data-judul='" . htmlspecialchars($row['judul_praktik']) . "'
-                          data-tgl_praktik='" . htmlspecialchars($row['tgl_praktik']) . "'
-                          data-tgl_pinjam='" . htmlspecialchars($row['tgl_minjam']) . "'
-                          data-waktu='" . htmlspecialchars($row['waktu_minjam']) . "'
-                          data-ruang='" . htmlspecialchars($row['ruang_guna']) . "'
-                          data-gedung='" . htmlspecialchars($row['gedung_guna']) . "'
-                          data-barang='" . htmlspecialchars($row['barang_minjam']) . " (" . (int) $row['jumlah_minjam'] . " " . htmlspecialchars($row['satuan_jumlah']) . ")'>
-                          <i class='bi bi-eye'></i>
-                        </button>
+              echo "<tr>
+                <td class='text-center'>" . $no++ . "</td>
+                <td>" . htmlspecialchars($row['nama_instruktur']) . "</td>
+                <td>" . htmlspecialchars($row['wa_instruktur']) . "</td>
+                <td>" . htmlspecialchars($row['judul_praktik']) . "</td>
+                <td class='text-center'>" . htmlspecialchars($row['tgl_praktik']) . "</td>
+                <td class='text-center'>" . htmlspecialchars($row['created_at']) . "</td>
+                <td class='text-center'>
+                  <span class='badge $statusClass'>" . htmlspecialchars($row['status_minjam']) . "</span>
+                </td>
+                <td class='text-center'>
+                  <!-- Tombol Detail -->
+                  <button 
+                    class='btn btn-sm btn-info text-white btn-detail' 
+                    data-bs-toggle='modal' 
+                    data-bs-target='#detailModal'
+                    data-nama='" . htmlspecialchars($row['nama_instruktur']) . "'
+                    data-wa='" . htmlspecialchars($row['wa_instruktur']) . "'
+                    data-judul='" . htmlspecialchars($row['judul_praktik']) . "'
+                    data-tgl_praktik='" . htmlspecialchars($row['tgl_praktik']) . "'
+                    data-tgl_pinjam='" . htmlspecialchars($row['tgl_minjam']) . "'
+                    data-waktu='" . htmlspecialchars($row['waktu_minjam']) . "'
+                    data-ruang='" . htmlspecialchars($row['ruang_guna']) . "'
+                    data-gedung='" . htmlspecialchars($row['gedung_guna']) . "'
+                    data-barang='" . htmlspecialchars($row['barang_minjam']) . "'
+                    data-jumlah='" . htmlspecialchars($row['jumlah_minjam']) . "'
+                    data-satuan='" . htmlspecialchars($row['satuan_jumlah']) . "'
+                    data-status='" . htmlspecialchars($row['status_minjam']) . "'>
+                    <i class='bi bi-eye'></i>
+                  </button>
+
+                  <!-- Tombol Barang -->
+                  <button class='btn btn-sm btn-secondary btn-barang' 
+                          type='button'
+                          data-target='barang" . $row['id_minjam'] . "'>
+                    <i class='bi bi-box-seam'></i>
+                  </button>
+
+                  <!-- Tombol Edit -->
+                  <a href='edit_minjam.php?id=" . $row['id_minjam'] . "' 
+                     class='btn btn-sm btn-warning text-white'>
+                     <i class='bi bi-pencil-square'></i>
+                  </a>
+
+                  <!-- Tombol Hapus -->
+                  <a href='hapus_minjam.php?id=" . $row['id_minjam'] . "' 
+                     class='btn btn-sm btn-danger' 
+                     onclick=\"return confirm('Yakin ingin menghapus data ini?');\">
+                     <i class='bi bi-trash'></i>
+                  </a>
+                </td>
+              </tr>";
+
+              // Tambahan row untuk dropdown barang
+                    echo "<tr class='collapse' id='barang" . $row['id_minjam'] . "'>
+              <td colspan='8'>
+                <div class='p-2'>
+                  <strong>Barang yang dipinjam:</strong><br>";
+
+              $barangArr = explode('|', $row['barang_minjam']);
+              $jumlahArr = explode('|', $row['jumlah_minjam']);
+              $satuanArr = explode('|', $row['satuan_jumlah']);
+
+              if (!empty($barangArr) && $barangArr[0] != "") {
+                  echo "<ul>";
+                  foreach ($barangArr as $i => $barang) {
+                      $jumlah = isset($jumlahArr[$i]) ? (int)$jumlahArr[$i] : 0;
+                      $satuan = isset($satuanArr[$i]) ? $satuanArr[$i] : '';
+                      echo "<li>" . htmlspecialchars($barang) . " ($jumlah " . htmlspecialchars($satuan) . ")</li>";
+                  }
+                  echo "</ul>";
+              } else {
+                  echo "(Belum ada barang)";
+              }
+
+              echo "      </div>
                       </td>
                     </tr>";
+                    }
+                  } else {
+                    echo "<tr><td colspan='8' class='text-center'>Belum ada data peminjaman.</td></tr>";
                   }
-                } else {
-                  echo "<tr><td colspan='8' class='text-center'>Belum ada data peminjaman.</td></tr>";
-                }
 
-                $conn->close();
-                ?>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-
-      <!-- Modal Detail -->
-      <div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-          <div class="modal-content">
-            <div class="modal-header bg-primary text-white">
-              <h5 class="modal-title">Detail Peminjaman</h5>
-              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body">
-              <table class="table table-bordered">
-                <tr>
-                  <th>Nama Instruktur</th>
-                  <td id="detailNama"></td>
-                </tr>
-                <tr>
-                  <th>No. WA</th>
-                  <td id="detailWa"></td>
-                </tr>
-                <tr>
-                  <th>Judul Praktikum</th>
-                  <td id="detailJudul"></td>
-                </tr>
-                <tr>
-                  <th>Tanggal Praktikum</th>
-                  <td id="detailTglPraktik"></td>
-                </tr>
-                <tr>
-                  <th>Tanggal Pinjam</th>
-                  <td id="detailTglPinjam"></td>
-                </tr>
-                <tr>
-                  <th>Waktu Pinjam</th>
-                  <td id="detailWaktu"></td>
-                </tr>
-                <tr>
-                  <th>Ruang Penggunaan</th>
-                  <td id="detailRuang"></td>
-                </tr>
-                <tr>
-                  <th>Gedung Penggunaan</th>
-                  <td id="detailGedung"></td>
-                </tr>
-                <tr>
-                  <th>Barang</th>
-                  <td id="detailBarang"></td>
-                </tr>
-                <!-- Tambahan Status -->
-                <tr>
-                  <th>Status</th>
-                  <td id="detailStatus"></td>
-                </tr>
+                  $conn->close();
+                  ?>
+                </tbody>
               </table>
             </div>
-            <div class="modal-footer">
-              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
-            </div>
           </div>
         </div>
-      </div>
 
+<!-- Modal Detail -->
+<div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">Detail Peminjaman</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <table class="table table-bordered">
+          <tr><th>Nama Instruktur</th><td id="detailNama"></td></tr>
+          <tr><th>No. WA</th><td id="detailWa"></td></tr>
+          <tr><th>Judul Praktikum</th><td id="detailJudul"></td></tr>
+          <tr><th>Tanggal Praktikum</th><td id="detailTglPraktik"></td></tr>
+          <tr><th>Tanggal Pinjam</th><td id="detailTglPinjam"></td></tr>
+          <tr><th>Waktu Pinjam</th><td id="detailWaktu"></td></tr>
+          <tr><th>Ruang Penggunaan</th><td id="detailRuang"></td></tr>
+          <tr><th>Gedung Penggunaan</th><td id="detailGedung"></td></tr>
+          <tr><th>Barang</th><td id="detailBarang"></td></tr>
+          <tr><th>Status</th><td id="detailStatus"></td></tr>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Script -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // Isi modal detail
+  const detailButtons = document.querySelectorAll('.btn-detail');
+  detailButtons.forEach(button => {
+    button.addEventListener('click', function () {
+      document.getElementById('detailNama').innerText = this.getAttribute('data-nama');
+      document.getElementById('detailWa').innerText = this.getAttribute('data-wa');
+      document.getElementById('detailJudul').innerText = this.getAttribute('data-judul');
+      document.getElementById('detailTglPraktik').innerText = this.getAttribute('data-tgl_praktik');
+      document.getElementById('detailTglPinjam').innerText = this.getAttribute('data-tgl_pinjam');
+      document.getElementById('detailWaktu').innerText = this.getAttribute('data-waktu');
+      document.getElementById('detailRuang').innerText = this.getAttribute('data-ruang');
+      document.getElementById('detailGedung').innerText = this.getAttribute('data-gedung');
+      let barang = this.getAttribute('data-barang').split('|');
+      let jumlah = this.getAttribute('data-jumlah').split('|');
+      let satuan = this.getAttribute('data-satuan').split('|');
+
+      let listHTML = "<ul>";
+      barang.forEach((b, i) => {
+        if (b.trim() !== "") {
+          listHTML += "<li>" + b + " (" + (jumlah[i] ?? 0) + " " + (satuan[i] ?? "") + ")</li>";
+        }
+      });
+      listHTML += "</ul>";
+      document.getElementById('detailBarang').innerHTML = listHTML;
+      document.getElementById('detailStatus').innerText = this.getAttribute('data-status');
+    });
+  });
+
+  // Toggle barang buka/tutup
+  const barangButtons = document.querySelectorAll('.btn-barang');
+  barangButtons.forEach(button => {
+    button.addEventListener('click', function () {
+      const targetId = this.getAttribute('data-target');
+      const targetRow = document.getElementById(targetId);
+
+      if (targetRow.classList.contains('show')) {
+        targetRow.classList.remove('show'); // tutup jika terbuka
+      } else {
+        targetRow.classList.add('show'); // buka jika tertutup
+      }
+    });
+  });
+});
+</script>
 
       <!-- Footer -->
       <div class="modal-footer">
@@ -1057,8 +1122,8 @@ foreach (glob("../../UI/*.php") as $uiFile) {
             if (statusTd) {
               let badgeClass = {
                 "Pending": "badge bg-warning text-dark",
-                "Accepted": "badge bg-success",
-                "Rejected": "badge bg-danger"
+                "Ready": "badge bg-success",
+                "Not Ready": "badge bg-danger"
               }[status] || "badge bg-secondary";
 
               statusTd.innerHTML = `<span class="${badgeClass}">${status}</span>`;

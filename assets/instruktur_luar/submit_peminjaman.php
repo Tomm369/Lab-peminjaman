@@ -14,17 +14,25 @@ if ($conn->connect_error) {
 
 // Ambil data dari form (SAMAKAN dengan atribut name di form)
 $nama_instruktur   = $_POST['nama_instruktur'] ?? '';
-$wa_instruktur     = $_POST['no_wa_instruktur'] ?? '';   // hidden input: no_wa_instruktur
-$judul_praktik     = $_POST['judul_praktikum'] ?? '';    // hidden input: judul_praktikum
-$tgl_praktik       = $_POST['tanggal_praktikum'] ?? '';  // hidden input: tanggal_praktikum
+$wa_instruktur     = $_POST['no_wa_instruktur'] ?? '';   // hidden input
+$judul_praktik     = $_POST['judul_praktikum'] ?? '';    // hidden input
+$tgl_praktik       = $_POST['tanggal_praktikum'] ?? '';  // hidden input
 $tgl_minjam        = $_POST['tgl_minjam'] ?? '';
 $waktu_minjam      = $_POST['waktu_minjam'] ?? '';
-$ruang_guna        = $_POST['ruang_guna'] ?? '';
-$gedung_guna       = $_POST['gedung_guna'] ?? '';
-$barang_minjam     = $_POST['barang_minjam'] ?? '';
-$jumlah_minjam     = (int) ($_POST['jumlah_minjam'] ?? 0);
-$satuan_jumlah     = $_POST['satuan_jumlah'] ?? '';
-$status_minjam     = "Pending"; // default status
+$ruang_guna        = $_POST['ruang_penggunaan'] ?? '';   // dari form
+$gedung_guna       = $_POST['gedung_penggunaan'] ?? '';  // dari form
+
+// === Ambil array barang dari form ===
+$nama_barang = $_POST['nama_barang'] ?? [];
+$jumlah      = $_POST['jumlah'] ?? [];
+$satuan      = $_POST['satuan'] ?? [];
+
+// Gabungkan array jadi string dengan pemisah "|"
+$barang_minjam   = implode("|", array_map('trim', $nama_barang));
+$jumlah_minjam   = implode("|", array_map('trim', $jumlah));
+$satuan_jumlah   = implode("|", array_map('trim', $satuan));
+
+$status_minjam   = "Pending"; // default status
 
 // Validasi sederhana
 if (empty($nama_instruktur) || empty($judul_praktik) || empty($tgl_praktik)) {
@@ -44,7 +52,7 @@ $sql = "INSERT INTO tb_minjam
 
 $stmt = $conn->prepare($sql);
 $stmt->bind_param(
-    "sssssssssdss",  // d = integer untuk jumlah_minjam
+    "ssssssssssss",  // semua string karena jumlah_minjam juga disimpan "2|1|5"
     $nama_instruktur,
     $wa_instruktur,
     $judul_praktik,
